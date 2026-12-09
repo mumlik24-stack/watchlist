@@ -1,25 +1,28 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <title>WATCHLIST</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WATCHLIST">
+<meta name="theme-color" content="#050505">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--acc:linear-gradient(135deg,#7c5cff,#ff4fa3);--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.12);--mut:#b3aed6;--r:20px}
+:root{--a1:#ff2d3f;--a2:#c8000f;--bg:#050505;--surf:var(--surf);--pw:130px;--acc:linear-gradient(135deg,var(--a1),var(--a2));--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.12);--mut:#b5b5b5;--r:20px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;color:#fff;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#0e0b1f;
-  background-image:radial-gradient(60% 40% at 10% 0%,#4b2fd066,transparent),radial-gradient(50% 35% at 100% 15%,#ff4fa344,transparent);background-attachment:fixed;padding-bottom:110px}
+body{margin:0;color:#fff;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);
+  background-image:radial-gradient(60% 40% at 10% 0%,color-mix(in srgb,var(--a1) 22%,transparent),transparent),radial-gradient(50% 35% at 100% 15%,#ff2d3f44,transparent);background-attachment:fixed;padding-bottom:110px}
 body.lock{overflow:hidden}
-header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;backdrop-filter:blur(16px);background:#0e0b1fcc}
-.logo{font-weight:800;font-size:1.4rem;letter-spacing:.04em;background:var(--acc);-webkit-background-clip:text;background-clip:text;color:transparent}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 18px 16px;background:linear-gradient(var(--bg) 35%,transparent)}
+.logo{font-weight:900;font-size:1.35rem;letter-spacing:.04em;background:var(--acc);-webkit-background-clip:text;background-clip:text;color:transparent}
 .icon{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:#fff;font-size:1.1rem;cursor:pointer}
 main{padding:0 18px;max-width:1200px;margin:0 auto}
-.ptitle{font-size:1.7rem;margin:6px 0 14px}
+.ptitle{font-size:2rem;letter-spacing:-.02em;margin:6px 0 14px}
 h2{font-size:1.2rem;margin:22px 0 12px}
 button{font:inherit;color:#fff;cursor:pointer}
 .btn{border:1px solid var(--line);background:var(--glass);padding:11px 20px;border-radius:999px;font-weight:600}
-.btn.pri{background:var(--acc);border:0;box-shadow:0 8px 24px #7c5cff55}
+.btn.pri{background:var(--acc);border:0;box-shadow:0 8px 24px color-mix(in srgb,var(--a1) 40%,transparent)}
 .btn.on{background:#fff;color:#14102b;border-color:#fff}
 .btn:active{transform:scale(.96)}
 .seg{display:flex;gap:4px;padding:4px;background:var(--glass);border:1px solid var(--line);border-radius:999px;margin-bottom:12px}
@@ -30,14 +33,14 @@ button{font:inherit;color:#fff;cursor:pointer}
 .chip{flex:none;border:1px solid var(--line);background:var(--glass);padding:8px 16px;border-radius:999px;font-size:.9rem}
 .chip.on{background:var(--acc);border-color:transparent}
 .sel{display:flex;gap:8px;margin-bottom:8px}
-select,#q,textarea,input[type=date]{font:inherit;color:#fff;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:12px 14px;width:100%}
+select,#q,textarea,input[type=date],.fld{font:inherit;color:#fff;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:12px 14px;width:100%}
 select option{color:#000}
 #q{margin-bottom:10px;border-radius:999px;padding:14px 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--pw),1fr));gap:16px}
 .row{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity;scrollbar-width:none}
-.row .card{flex:none;width:136px;scroll-snap-align:start}
-.card{cursor:pointer}
-.ph{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:2/3;background:#241f45;box-shadow:0 10px 24px #0006;transition:transform .2s}
+.row .card{flex:none;width:calc(var(--pw) + 6px);scroll-snap-align:start}
+.card{cursor:pointer;animation:fi .45s both}@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+.ph{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:2/3;background:#1c1c1c;box-shadow:0 10px 24px #0006;transition:transform .2s}
 .card:active .ph{transform:scale(.97)}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .nop{display:flex;height:100%;align-items:center;justify-content:center;font-size:2rem}
@@ -45,9 +48,9 @@ select option{color:#000}
 .tag{position:absolute;right:8px;top:8px;background:var(--acc);border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;font-size:.8rem}
 .card .t{margin-top:8px;font-size:.88rem;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .y{font-size:.78rem;color:var(--mut);margin-top:2px}
-.hero{min-height:52vh;border-radius:28px;background:#241f45 center/cover;display:flex;align-items:flex-end;overflow:hidden;margin-top:6px}
-.hin{width:100%;padding:90px 22px 22px;background:linear-gradient(transparent,#0e0b1fee 75%)}
-.hero h1{margin:10px 0 6px;font-size:2rem;line-height:1.1}
+.hero{min-height:56vh;border-radius:calc(var(--r) + 10px);background:#1c1c1c center/cover;display:flex;align-items:flex-end;overflow:hidden;margin-top:6px}
+.hin{width:100%;padding:90px 22px 22px;background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 93%,transparent) 75%)}
+.hero h1{margin:10px 0 6px;font-size:2.4rem;line-height:1.05;letter-spacing:-.02em}
 .hero p{color:#dcd8f5;margin:8px 0 16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:620px}
 .meta{color:var(--mut);font-size:.9rem}.meta b{color:#ffd166}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
@@ -55,20 +58,20 @@ select option{color:#000}
 .stats b{display:block;font-size:1.6rem}.stats span{font-size:.75rem;color:var(--mut)}
 .msg{color:var(--mut);text-align:center;padding:34px 10px;line-height:1.6}
 .sent{min-height:50px;text-align:center}
-.spin{width:28px;height:28px;margin:12px auto;border:3px solid var(--line);border-top-color:#ff4fa3;border-radius:50%;animation:s .8s linear infinite}
+.spin{width:28px;height:28px;margin:12px auto;border:3px solid var(--line);border-top-color:var(--a1);border-radius:50%;animation:s .8s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
-.setup{max-width:480px;margin:30px auto;background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:28px;text-align:center}
+.setup{max-width:480px;margin:30px auto;background:var(--glass);border:1px solid var(--line);border-radius:calc(var(--r) + 8px);padding:28px;text-align:center}
 .setup .big{font-size:3rem}.setup ol{text-align:left;color:var(--mut);line-height:1.8}
 .hint{background:var(--glass);border:1px dashed var(--line);border-radius:var(--r);padding:16px;color:var(--mut);margin-top:18px;text-align:center}
-.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:2px;padding:6px;border-radius:30px;background:#1a1536dd;backdrop-filter:blur(20px);border:1px solid var(--line);box-shadow:0 12px 40px #000a;width:min(420px,calc(100% - 28px))}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:2px;padding:6px;border-radius:calc(var(--r) + 10px);background:color-mix(in srgb,var(--surf) 88%,transparent);backdrop-filter:blur(20px);border:1px solid var(--line);box-shadow:0 12px 40px #000a;width:min(420px,calc(100% - 28px))}
 .nav button{flex:1;border:0;background:none;border-radius:24px;padding:8px 2px;font-size:.7rem;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}
 .nav button span{font-size:1.25rem}.nav button.on{background:var(--acc);color:#fff}
-#modal{position:fixed;inset:0;z-index:20;background:#05030fcc;backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center}
+#modal{position:fixed;inset:0;z-index:20;background:#000000d9;backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center}
 #modal.show{display:flex}
-.box{position:relative;background:#18132f;border-radius:32px 32px 0 0;width:100%;max-width:760px;max-height:94vh;overflow:auto;border:1px solid var(--line)}
-@media(min-width:700px){#modal{align-items:center;padding:20px}.box{border-radius:32px}}
-.bd{height:230px;background:#241f45 center/cover;position:relative}
-.bd:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#18132f)}
+.box{position:relative;background:var(--surf);border-radius:calc(var(--r) + 12px) calc(var(--r) + 12px) 0 0;width:100%;max-width:760px;max-height:94vh;overflow:auto;border:1px solid var(--line)}
+@media(min-width:700px){#modal{align-items:center;padding:20px}.box{border-radius:calc(var(--r) + 12px)}}
+.bd{height:230px;background:#1c1c1c center/cover;position:relative}
+.bd:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,var(--surf))}
 .in{padding:0 22px 28px;margin-top:-56px;position:relative;z-index:1}
 .in h3{font-size:1.7rem;margin:0 0 6px;line-height:1.15}
 .x{position:absolute;top:14px;right:14px;z-index:3;width:38px;height:38px;border-radius:50%;background:#000a;text-align:center;line-height:38px;cursor:pointer}
@@ -76,16 +79,42 @@ select option{color:#000}
 .genres span{background:var(--glass);border:1px solid var(--line);padding:4px 12px;border-radius:999px;font-size:.8rem}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 .lbl{display:block;color:var(--mut);font-size:.85rem;margin:14px 0 4px}
-.stars{display:flex;flex-wrap:wrap}.stars span{font-size:1.9rem;cursor:pointer;color:#4a4470;padding:0 1px}.stars span.on{color:#ffd166}
+.stars{display:flex;flex-wrap:wrap}.stars span{font-size:1.9rem;cursor:pointer;color:#444;padding:0 1px}.stars span.on{color:#ffd166}
 textarea{margin-top:12px;resize:vertical}
 .cast{color:var(--mut);font-size:.88rem;line-height:1.5}
-#kdlg{position:fixed;inset:0;z-index:30;background:#05030fd9;backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+#kdlg{position:fixed;inset:0;z-index:30;background:#000000e6;backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
 #kdlg.show{display:flex}
-.kbox{background:#18132f;border:1px solid var(--line);border-radius:28px;padding:24px;width:100%;max-width:460px}
+.kbox{background:var(--surf);border:1px solid var(--line);border-radius:calc(var(--r) + 8px);padding:24px;width:100%;max-width:460px}
+a.btn{text-decoration:none;color:inherit;display:inline-block}
+.panel{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.panel h3{margin:0 0 10px;font-size:1rem}.panel .seg{margin-bottom:8px}
+.pbar{height:10px;border-radius:99px;background:var(--glass);overflow:hidden;margin:6px 0 12px}.pbar i{display:block;height:100%;background:var(--acc)}
+.ep{display:flex;gap:12px;padding:12px;border-radius:16px;background:var(--glass);margin:8px 0;cursor:pointer;border:1px solid transparent}
+.ep.on{border-color:var(--a1)}.ep b{font-size:1.2rem;width:22px;flex:none}.eo{margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vid{position:relative;padding-top:56.25%;border-radius:18px;overflow:hidden;margin:10px 0}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.prov{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.prov img{width:44px;height:44px;border-radius:12px}
+.pers{display:flex;gap:14px;align-items:center}.pers img{width:90px;height:120px;object-fit:cover;border-radius:16px}.bio{color:var(--mut);line-height:1.5;font-size:.9rem}
+.bar{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:.85rem}.bar span{width:105px;flex:none}.bar div{flex:1;height:10px;border-radius:99px;background:var(--glass);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}.bar b{color:var(--mut);width:24px;text-align:right}
+.mcols{display:flex;gap:8px;align-items:flex-end;height:130px}.mcols div{flex:1;text-align:center;font-size:.7rem;color:var(--mut)}.mcols i{display:block;border-radius:10px 10px 4px 4px;background:var(--acc);min-height:4px;margin-bottom:4px}
+html[data-theme=light]{--glass:rgba(0,0,0,.06);--line:rgba(0,0,0,.14);--mut:#6b6b6b}
+html[data-theme=light] body{background-color:#faf6f6;background-image:radial-gradient(60% 40% at 10% 0%,#e5091422,transparent),radial-gradient(50% 35% at 100% 15%,#ff2d3f30,transparent);color:#111111}
+html[data-theme=light] header{background:linear-gradient(#faf6f6 35%,transparent)}
+html[data-theme=light] .box,html[data-theme=light] .kbox{background:#fff}
+html[data-theme=light] .bd:after{background:linear-gradient(transparent 40%,#fff)}
+html[data-theme=light] .nav{background:#ffffffdd}
+html[data-theme=light] button,html[data-theme=light] select,html[data-theme=light] .fld,html[data-theme=light] #q,html[data-theme=light] textarea,html[data-theme=light] input[type=date],html[data-theme=light] a.btn{color:#111111}
+html[data-theme=light] .btn.pri,html[data-theme=light] .seg button.on,html[data-theme=light] .chip.on,html[data-theme=light] .nav button.on,html[data-theme=light] .badge,html[data-theme=light] .x,html[data-theme=light] .hero .btn{color:#fff}
+html[data-theme=light] .hero h1,html[data-theme=light] .hero p,html[data-theme=light] .hero .meta{color:#fff}
+html[data-theme=light] .stars span{color:#d4d4d4}html[data-theme=light] .stars span.on{color:#f5a300}
+.icon.on{background:var(--acc);border-color:transparent}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.edrow{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0}
+.edrow label{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--mut);background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.edrow input{width:38px;height:30px;border:0;background:none;padding:0}
 </style>
 </head>
 <body>
-<header><div class="logo">WATCHLIST</div><button class="icon" id="keyBtn" title="API-ключ">🔑</button></header>
+<header><div class="logo">WATCHLIST</div><button class="icon" id="gear" title="Настройки">⚙️</button></header>
 <main id="app"></main>
 <nav class="nav">
   <button data-tab="home"><span>🏠</span>Главная</button>
@@ -105,13 +134,15 @@ textarea{margin-top:12px;resize:vertical}
 <script>
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let apiKey=store.get("tmdb_key",""),lib=store.get("library",{});
-let tab="home",mineTab="watch",sQuery="",sType="multi",cat={type:"movie",genre:"",sort:"popularity.desc",year:""};
+let cols=store.get("cols",[]),region=store.get("region","RU"),dataLang=store.get("lang","ru-RU");
+const UIDEF={a1:"#ff2d3f",a2:"#c8000f",bg:"#050505",surf:"#121212",r:20,pw:130};let ui={...UIDEF,...store.get("ui",{})};
+let tab="home",mineTab="all",mineCol="",theme=store.get("theme","dark"),sQuery="",sType="multi",cat={type:"movie",genre:"",sort:"popularity.desc",year:""};
 let token=0,observer=null,modalId=0;
 const $=s=>document.querySelector(s),app=$("#app"),IMG="https://image.tmdb.org/t/p/";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const keyOf=i=>i.media_type+"-"+i.id,saveLib=()=>store.set("library",lib);
 
-async function tmdb(path,params={},lang="ru-RU"){
+async function tmdb(path,params={},lang=dataLang){
   if(!apiKey)throw new Error("NO_KEY");
   const u=new URL("https://api.themoviedb.org/3"+path),p={language:lang,...params},o={};
   for(const k in p)if(p[k]!==""&&p[k]!=null)u.searchParams.set(k,p[k]);
@@ -136,7 +167,7 @@ function row(title,items){
 }
 function seg(el,items,get,set){
   el.innerHTML="";
-  items.forEach(([v,t])=>{const b=document.createElement("button");b.textContent=t;b.className=get()===v?"on":"";b.onclick=()=>{set(v);seg(el,items,get,set)};el.append(b)});
+  items.forEach(([v,t])=>{const b=document.createElement("button");b.textContent=t;b.className=(el.classList.contains("chips")?"chip ":"")+(get()===v?"on":"");b.onclick=()=>{set(v);seg(el,items,get,set)};el.append(b)});
 }
 
 /* ---------- Бесконечный список ---------- */
@@ -181,7 +212,7 @@ async function home(){
     if(h){const e=document.createElement("div");e.className="hero";e.style.backgroundImage=`url(${IMG}w1280${h.backdrop})`;
       e.innerHTML=`<div class="hin"><span class="chip on">🔥 В тренде сегодня</span><h1>${esc(h.title)}</h1><div class="meta"><b>★ ${h.rating.toFixed(1)}</b> · ${esc(h.date.slice(0,4))}</div><p>${esc(h.overview)}</p><button class="btn pri">Подробнее</button></div>`;
       e.querySelector("button").onclick=()=>openModal(h);app.append(e)}
-    if(fy&&fy.length)app.append(row("✨ Что ещё посмотреть: для вас",fy));
+    app.append(moodRow());if(fy&&fy.length)app.append(row("✨ Что ещё посмотреть: для вас",fy));
     else{const d=document.createElement("div");d.className="hint";d.textContent="Отмечайте просмотренное и ставьте оценки: здесь появятся персональные рекомендации.";app.append(d)}
     app.append(row("🔥 В тренде",tr));
     if(np.length)app.append(row("🍿 Сейчас в кино",np));
@@ -239,48 +270,163 @@ function search(){
   run();
 }
 
+const pad=n=>String(n).padStart(2,"0"),today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const epN=x=>Object.keys(x.eps||{}).length;
+
+/* ---------- Подборка «Удиви меня» ---------- */
+function moodRow(){
+  const w=document.createElement("div");w.innerHTML='<h2>🎲 Удиви меня</h2><div class="chips"></div>';
+  const c=w.querySelector(".chips");
+  [["🎲 Любой",""],["😂 Комедия",35],["😱 Ужасы",27],["🚀 Фантастика",878],["💕 Мелодрама",10749],["🕵️ Триллер",53],["🎭 Драма",18],["🧸 Мультфильм",16],["📺 Сериал","tv"]].forEach(([t,g])=>{
+    const b=document.createElement("button");b.className="chip";b.textContent=t;
+    b.onclick=async()=>{b.textContent="…";try{await surprise(g)}catch(e){}b.textContent=t};c.append(b)});
+  return w;
+}
+async function surprise(g){
+  const tv=g==="tv",t=tv?"tv":"movie";
+  const d=await tmdb("/discover/"+t,{page:1+Math.floor(Math.random()*15),sort_by:"popularity.desc","vote_count.gte":300,"vote_average.gte":6.5,with_genres:tv?"":g});
+  const items=list(d,t).filter(i=>i.poster&&!lib[keyOf(i)]);
+  if(items.length)openModal(items[Math.floor(Math.random()*items.length)]);
+}
+
+/* ---------- Моя коллекция ---------- */
+const MT=[["all","Все"],["watch","Хочу посмотреть"],["watching","Смотрю"],["watched","Просмотрено"],["fav","❤ Избранное"],["dropped","Брошено"],["cols","Подборки"],["stats","📊 Статистика"]];
 function mine(){
-  const all=Object.values(lib),w=all.filter(x=>x.status==="watch"),d=all.filter(x=>x.status==="watched"),r=d.filter(x=>x.my);
-  const avg=r.length?(r.reduce((s,x)=>s+x.my,0)/r.length).toFixed(1):"—";
-  app.innerHTML=`<h2 class="ptitle">Моя коллекция</h2><div class="stats"><div><b>${d.length}</b><span>просмотрено</span></div><div><b>${w.length}</b><span>в планах</span></div><div><b>${avg}</b><span>ср. оценка</span></div></div><div class="seg" id="mt"></div><div id="lv"></div>`;
+  app.innerHTML='<h2 class="ptitle">Моя коллекция</h2><div class="chips" id="mt"></div><div id="lv"></div>';
+  const F={all:x=>x.status||x.fav,watch:x=>x.status==="watch",watching:x=>x.status==="watching"||x.status==="paused",watched:x=>x.status==="watched",fav:x=>x.fav,dropped:x=>x.status==="dropped"};
   const draw=()=>{
-    const items=(mineTab==="watch"?w:d).sort((a,b)=>(b.added||0)-(a.added||0)),lv=$("#lv");lv.innerHTML="";
+    const lv=$("#lv");lv.innerHTML="";
+    if(mineTab==="stats")return stats(lv);
+    const all=Object.values(lib);let items;
+    if(mineTab==="cols"){
+      if(!cols.length){lv.innerHTML='<div class="msg">Подборок пока нет. Откройте любой фильм и создайте подборку в его карточке.</div>';return}
+      if(!cols.includes(mineCol))mineCol=cols[0];
+      const cb=document.createElement("div");cb.className="chips";
+      cols.forEach(n=>{const b=document.createElement("button");b.className="chip"+(n===mineCol?" on":"");b.textContent=n;b.onclick=()=>{mineCol=n;draw()};cb.append(b)});
+      lv.append(cb);
+      const del=document.createElement("button");del.className="btn";del.textContent="Удалить подборку «"+mineCol+"»";
+      del.onclick=()=>{cols=cols.filter(n=>n!==mineCol);all.forEach(x=>{if(x.cols)x.cols=x.cols.filter(n=>n!==mineCol)});store.set("cols",cols);saveLib();draw()};
+      items=all.filter(x=>(x.cols||[]).includes(mineCol));
+      lv.append(Object.assign(document.createElement("div"),{style:"height:12px"}));
+      if(items.length){const g=document.createElement("div");g.className="grid";items.forEach(i=>g.append(card(i)));lv.append(g)}else lv.append(Object.assign(document.createElement("div"),{className:"msg",textContent:"В этой подборке пока пусто."}));
+      lv.append(Object.assign(document.createElement("div"),{style:"height:16px"}),del);return;
+    }
+    items=all.filter(F[mineTab]).sort((a,b)=>(b.added||0)-(a.added||0));
     if(!items.length){lv.innerHTML='<div class="msg">Здесь пока пусто.<br><br><button class="btn pri">Найти что посмотреть</button></div>';lv.querySelector("button").onclick=()=>{tab="catalog";render()};return}
     const g=document.createElement("div");g.className="grid";items.forEach(i=>g.append(card(i)));lv.append(g);
   };
-  seg($("#mt"),[["watch","Хочу посмотреть"],["watched","Просмотрено"]],()=>mineTab,v=>{mineTab=v;draw()});draw();
+  seg($("#mt"),MT,()=>mineTab,v=>{mineTab=v;draw()});draw();
+}
+
+/* ---------- Статистика ---------- */
+function stats(h){
+  const all=Object.values(lib);
+  if(!all.length){h.innerHTML='<div class="msg">Статистика появится, когда вы отметите первые просмотренные фильмы.</div>';return}
+  const mv=all.filter(x=>x.status==="watched"&&x.media_type==="movie"),sr=all.filter(x=>x.media_type==="tv"&&x.status==="watched");
+  const eps=all.reduce((s,x)=>s+epN(x),0);
+  const mins=mv.reduce((s,x)=>s+(x.meta?.runtime||110),0)+all.reduce((s,x)=>s+epN(x)*(x.meta?.epRuntime||42),0);
+  const rated=all.filter(x=>x.my),avg=rated.length?(rated.reduce((s,x)=>s+x.my,0)/rated.length).toFixed(1):"—";
+  const gc={};all.filter(x=>x.status==="watched"||epN(x)).forEach(x=>(x.meta?.genres||[]).forEach(g=>gc[g]=(gc[g]||0)+1));
+  const gs=Object.entries(gc).sort((a,b)=>b[1]-a[1]).slice(0,6),gm=Math.max(1,...gs.map(x=>x[1]));
+  const now=new Date(),ms=[];
+  for(let n=5;n>=0;n--){const d=new Date(now.getFullYear(),now.getMonth()-n,1);ms.push([d.getFullYear()+"-"+pad(d.getMonth()+1),["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"][d.getMonth()]])}
+  const mc=ms.map(([m])=>all.filter(x=>x.status==="watched"&&(x.dateWatched||"").startsWith(m)).length),mx=Math.max(1,...mc);
+  const cards=[[mv.length,"фильмов"],[sr.length,"сериалов завершено"],[eps,"серий"],[Math.round(mins/60),"часов (оценка)"],[avg,"ср. оценка"],[all.filter(x=>x.status==="watch").length,"в планах"]];
+  h.innerHTML=`<div class="stats">${cards.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join("")}</div>
+  <div class="panel"><h3>Любимые жанры</h3>${gs.length?gs.map(([g,n])=>`<div class="bar"><span>${esc(g)}</span><div><i style="width:${n/gm*100}%"></i></div><b>${n}</b></div>`).join(""):'<div class="meta">Появятся после первых просмотренных (жанры подгружаются из карточки фильма).</div>'}</div>
+  <div class="panel"><h3>Активность по месяцам</h3><div class="mcols">${ms.map(([,t],n)=>`<div><i style="height:${mc[n]/mx*90}px"></i>${mc[n]}<br>${t}</div>`).join("")}</div></div>`;
+  const top=rated.sort((a,b)=>b.my-a.my).slice(0,10);
+  if(top.length)h.append(row("🏆 Мой топ по оценкам",top));
+  h.append(Object.assign(document.createElement("div"),{className:"meta",style:"margin-top:10px",textContent:"Часы считаются по известной длительности; если её нет, берётся 110 мин на фильм и 42 мин на серию."}));
+}
+
+/* ---------- Ещё (настройки) ---------- */
+const PRESETS=[["Красный","#ff2d3f","#c8000f"],["Фиолетовый","#8b5cf6","#d946ef"],["Синий","#3b82f6","#06b6d4"],["Зелёный","#22c55e","#10b981"],["Оранжевый","#ff8a00","#ff3d00"],["Розовый","#ff4fa3","#c026d3"]];
+function applyUI(){
+  const r=document.documentElement.style;
+  r.setProperty("--a1",ui.a1);r.setProperty("--a2",ui.a2);r.setProperty("--bg",ui.bg);r.setProperty("--surf",ui.surf);r.setProperty("--r",ui.r+"px");r.setProperty("--pw",ui.pw+"px");
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=ui.bg;
+}
+const saveUI=()=>{store.set("ui",ui);applyUI()};
+function settings(){
+  const RG=[["RU","Россия"],["UA","Украина"],["KZ","Казахстан"],["BY","Беларусь"],["US","США"],["GB","Великобритания"],["DE","Германия"],["FR","Франция"],["TR","Турция"],["PL","Польша"],["ES","Испания"],["IT","Италия"]];
+  app.innerHTML=`<h2 class="ptitle">Настройки</h2>
+  <div class="panel"><h3>Оформление</h3><div class="seg" id="th"></div><h3 style="margin-top:14px">Язык названий и описаний</h3><div class="seg" id="lg"></div><div class="meta">Названия и описания из TMDB переключаются сразу, надписи интерфейса остаются русскими.</div></div>
+  <div class="panel"><h3>🎨 Редактор оформления</h3>
+  <div class="chips" id="pre"></div>
+  <div class="edrow"><label>Акцент 1<input type="color" id="c1"></label><label>Акцент 2<input type="color" id="c2"></label><label>Фон<input type="color" id="c3"></label><label>Карточки<input type="color" id="c4"></label></div>
+  <label class="lbl">Скругление углов: <span id="sr1"></span></label><input type="range" id="rr" min="6" max="36" style="width:100%;accent-color:var(--a1)">
+  <label class="lbl">Размер постеров: <span id="sr2"></span></label><input type="range" id="rp" min="100" max="190" style="width:100%;accent-color:var(--a1)">
+  <button class="btn" id="rst" style="margin-top:12px">Сбросить оформление</button></div>
+  <div class="panel"><h3>Регион для «Где посмотреть»</h3><select id="rg">${RG.map(([c,n])=>`<option value="${c}">${n}</option>`).join("")}</select></div>
+  <div class="panel"><h3>Данные</h3><div class="acts"><button class="btn" id="ex">⬇ Экспорт</button><label class="btn">⬆ Импорт<input type="file" id="im" accept=".json,application/json" hidden></label><button class="btn" id="clr">Очистить</button></div><div class="meta" id="dm"></div></div>
+  <div class="panel"><h3>Установка на iPhone</h3><div class="meta">Откройте сайт в Safari → «Поделиться» → «На экран Домой». Работает, когда сайт размещён в интернете, а не открыт как локальный файл.</div></div>
+  <div class="panel"><h3>О приложении</h3><div class="meta" style="line-height:1.5">WATCHLIST — личный каталог фильмов и сериалов. Здесь нет просмотра фильмов: только трекер, трейлеры и ссылки на легальные сервисы.<br><br>Этот продукт использует API TMDB, но не одобрен и не сертифицирован TMDB. Данные о сервисах просмотра: JustWatch.</div><div class="acts"><button class="btn" id="kb">🔑 Ключ TMDB</button></div></div>`;
+  seg($("#th"),[["dark","🌙 Тёмная"],["light","☀️ Светлая"]],()=>theme,v=>{theme=v;store.set("theme",v);document.documentElement.dataset.theme=v});
+  seg($("#lg"),[["ru-RU","Русский"],["en-US","English"]],()=>dataLang,v=>{dataLang=v;store.set("lang",v)});
+  $("#rg").value=region;$("#rg").onchange=e=>{region=e.target.value;store.set("region",region)};
+  $("#kb").onclick=askKey;
+  const syn=()=>{$("#c1").value=ui.a1;$("#c2").value=ui.a2;$("#c3").value=ui.bg;$("#c4").value=ui.surf;$("#rr").value=ui.r;$("#rp").value=ui.pw;$("#sr1").textContent=ui.r+"px";$("#sr2").textContent=ui.pw+"px"};
+  PRESETS.forEach(([n,a,b])=>{const x=document.createElement("button");x.className="chip";x.innerHTML=`<i class="dot" style="background:linear-gradient(135deg,${a},${b})"></i>${n}`;x.onclick=()=>{ui.a1=a;ui.a2=b;saveUI();syn()};$("#pre").append(x)});
+  [["c1","a1"],["c2","a2"],["c3","bg"],["c4","surf"]].forEach(([i,k])=>$("#"+i).oninput=e=>{ui[k]=e.target.value;saveUI()});
+  $("#rr").oninput=e=>{ui.r=+e.target.value;saveUI();$("#sr1").textContent=ui.r+"px"};
+  $("#rp").oninput=e=>{ui.pw=+e.target.value;saveUI();$("#sr2").textContent=ui.pw+"px"};
+  $("#rst").onclick=()=>{ui={...UIDEF};saveUI();syn()};
+  syn();
+  $("#ex").onclick=()=>{
+    const b=new Blob([JSON.stringify({app:"watchlist",v:2,lib,cols},null,1)],{type:"application/json"}),a=document.createElement("a");
+    a.href=URL.createObjectURL(b);a.download="watchlist-backup.json";document.body.append(a);a.click();a.remove();
+    $("#dm").textContent="Файл сохранён ("+Object.keys(lib).length+" тайтлов).";
+  };
+  $("#im").onchange=async e=>{
+    try{const d=JSON.parse(await e.target.files[0].text());if(!d.lib)throw 0;Object.assign(lib,d.lib);cols=[...new Set([...cols,...(d.cols||[])])];saveLib();store.set("cols",cols);$("#dm").textContent="Импортировано тайтлов: "+Object.keys(d.lib).length}
+    catch{$("#dm").textContent="Не удалось прочитать файл."}
+  };
+  let armed=0;
+  $("#clr").onclick=()=>{
+    if(!armed){armed=1;$("#clr").textContent="Точно? Нажмите ещё раз";setTimeout(()=>{armed=0;if($("#clr"))$("#clr").textContent="Очистить"},4000);return}
+    lib={};cols=[];saveLib();store.set("cols",cols);armed=0;$("#clr").textContent="Очистить";$("#dm").textContent="Библиотека очищена.";
+  };
 }
 
 /* ---------- Карточка фильма ---------- */
 async function openModal(i){
-  const k=keyOf(i),box=$("#box"),id=++modalId;
+  const k=keyOf(i),box=$("#box"),id=++modalId,tv=i.media_type==="tv";
+  let meta,seasons=[],curS=0,tvPaint=()=>{};const sd={};
   box.innerHTML=`<div class="x" id="close">✕</div><div class="bd" style="background-image:url('${i.backdrop?IMG+"w780"+i.backdrop:i.poster?IMG+"w500"+i.poster:""}')"></div>
   <div class="in"><h3>${esc(i.title)}</h3><div class="meta" id="meta"></div><div class="genres" id="gen2"></div><p id="ov"></p>
-  <div class="acts"><button class="btn pri" id="bW"></button><button class="btn" id="bD"></button><button class="btn" id="bX">Удалить</button></div>
+  <div class="acts" id="st"></div><div class="acts" id="tr"></div><div id="player"></div><div id="wh"></div><div id="tvb"></div>
   <span class="lbl">Моя оценка</span><div class="stars" id="stars"></div>
   <label class="lbl">Дата просмотра<input type="date" id="dt"></label><textarea id="rv" rows="3" placeholder="Мой отзыв…"></textarea>
-  <div class="cast" id="cast"></div><div id="rec"></div></div>`;
-  $("#meta").innerHTML=`<b>★ ${i.rating?i.rating.toFixed(1):"—"}</b> · ${i.media_type==="tv"?"Сериал":"Фильм"}${i.date?" · "+esc(i.date.slice(0,4)):""}`;
+  <span class="lbl">Подборки</span><div class="genres" id="cl"></div><div class="sel"><input class="fld" id="ncol" placeholder="Новая подборка…"><button class="btn" id="addc">＋</button></div>
+  <div id="cast"></div><div id="rec"></div></div>`;
+  $("#meta").innerHTML=`<b>★ ${i.rating?i.rating.toFixed(1):"—"}</b> · ${tv?"Сериал":"Фильм"}${i.date?" · "+esc(i.date.slice(0,4)):""}`;
   $("#ov").textContent=i.overview||"Загрузка описания…";
-  const upd=p=>{lib[k]={...i,added:Date.now(),...lib[k],...p};saveLib();paint()};
+  const S=[["watch","＋ Хочу"],["watched","✓ Просмотрено"],...(tv?[["watching","▶ Смотрю"],["paused","⏸ Пауза"]]:[]),["dropped","✕ Брошено"]];
+  const upd=p=>{lib[k]={...i,meta,added:Date.now(),...lib[k],...p};saveLib();paint();tvPaint()};
   const paint=()=>{
     const c=lib[k]||{};
-    $("#bW").textContent=c.status==="watch"?"✓ В списке":"＋ Хочу посмотреть";
-    $("#bD").textContent=c.status==="watched"?"✓ Просмотрено":"Отметить просмотренным";
-    $("#bD").classList.toggle("on",c.status==="watched");$("#bX").style.display=c.status?"":"none";
+    $("#st").innerHTML=S.map(([v,t])=>`<button class="btn${c.status===v?" pri":""}" data-s="${v}">${t}</button>`).join("")+`<button class="btn${c.fav?" pri":""}" data-s="fav">${c.fav?"❤":"🤍"}</button>`+(lib[k]?'<button class="btn" data-s="del">🗑</button>':"");
     $("#stars").innerHTML=[1,2,3,4,5,6,7,8,9,10].map(n=>`<span data-n="${n}" class="${(c.my||0)>=n?"on":""}">★</span>`).join("");
     $("#dt").value=c.dateWatched||"";$("#rv").value=c.review||"";
+    $("#cl").innerHTML=cols.length?cols.map(n=>`<button class="chip${(c.cols||[]).includes(n)?" on":""}" data-c="${esc(n)}">${esc(n)}</button>`).join(""):'<span class="meta">Подборок пока нет — создайте первую ниже.</span>';
   };
-  $("#bW").onclick=()=>upd({status:"watch"});
-  $("#bD").onclick=()=>upd({status:"watched",dateWatched:lib[k]?.dateWatched||new Date().toISOString().slice(0,10)});
-  $("#bX").onclick=()=>{delete lib[k];saveLib();paint()};
-  $("#stars").onclick=e=>{const n=+e.target.dataset.n;if(n)upd({my:n,status:lib[k]?.status||"watched"})};
+  $("#st").onclick=e=>{
+    const s=e.target.dataset.s;if(!s)return;
+    if(s==="del"){delete lib[k];saveLib();paint();tvPaint();return}
+    if(s==="fav")return upd({fav:!lib[k]?.fav});
+    const p={status:s};if(s==="watched")p.dateWatched=lib[k]?.dateWatched||today();upd(p);
+  };
+  $("#stars").onclick=e=>{const n=+e.target.dataset.n;if(n)upd({my:n})};
   $("#dt").onchange=e=>upd({dateWatched:e.target.value});
   $("#rv").onchange=e=>upd({review:e.target.value});
+  $("#cl").onclick=e=>{const n=e.target.dataset.c;if(!n)return;const cc=lib[k]?.cols||[];upd({cols:cc.includes(n)?cc.filter(x=>x!==n):[...cc,n]})};
+  $("#addc").onclick=()=>{const n=$("#ncol").value.trim();if(!n)return;if(!cols.includes(n)){cols.push(n);store.set("cols",cols)}upd({cols:[...new Set([...(lib[k]?.cols||[]),n])]});$("#ncol").value=""};
+  $("#cast").onclick=e=>{const p=e.target.dataset.p;if(p)openPerson(+p,i)};
   $("#close").onclick=closeModal;paint();
   $("#modal").classList.add("show");document.body.classList.add("lock");box.scrollTop=0;
   try{
-    const d=await tmdb(`/${i.media_type}/${i.id}`,{append_to_response:"credits,recommendations"});
+    const d=await tmdb(`/${i.media_type}/${i.id}`,{append_to_response:"credits,recommendations,videos,watch/providers",include_video_language:"ru,en,null"});
     if(id!==modalId)return;
     let ov=d.overview;
     if(!ov){const e=await tmdb(`/${i.media_type}/${i.id}`,{},"en-US").catch(()=>null);ov=e?.overview||""}
@@ -293,11 +439,84 @@ async function openModal(i){
     if(i.original&&i.original!==i.title)parts.push(esc(i.original));
     $("#meta").innerHTML+=parts.length?" · "+parts.join(" · "):"";
     $("#gen2").innerHTML=(d.genres||[]).map(g=>`<span>${esc(g.name)}</span>`).join("");
-    const cast=(d.credits?.cast||[]).slice(0,8).map(c=>c.name);
-    if(cast.length)$("#cast").innerHTML="<span class='lbl'>В ролях</span>"+esc(cast.join(", "));
+    meta={genres:(d.genres||[]).map(g=>g.name),runtime:d.runtime||0,epRuntime:(d.episode_run_time||[])[0]||d.last_episode_to_air?.runtime||0,seasons:(d.seasons||[]).filter(x=>x.season_number>0).map(x=>({n:x.season_number,c:x.episode_count})),total:d.number_of_episodes||0};
+    if(lib[k]){lib[k].meta=meta;saveLib()}
+    /* трейлер */
+    const v=(d.videos?.results||[]).filter(x=>x.site==="YouTube"),vt=v.find(x=>x.type==="Trailer"&&x.official)||v.find(x=>x.type==="Trailer")||v[0];
+    if(vt){
+      $("#tr").innerHTML=`<button class="btn pri" id="tb">▶ Трейлер</button><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${esc(vt.key)}">YouTube ↗</a>`;
+      $("#tb").onclick=()=>{$("#player").innerHTML=`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${esc(vt.key)}?playsinline=1&autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`};
+    }
+    /* где посмотреть */
+    const wp=d["watch/providers"]?.results?.[region];
+    const sect=[["flatrate","По подписке"],["free","Бесплатно"],["rent","Аренда"],["buy","Покупка"]].filter(([l])=>wp?.[l]?.length).map(([l,t])=>`<div class="meta">${t}</div><div class="prov">${wp[l].map(p=>`<img alt="${esc(p.provider_name)}" title="${esc(p.provider_name)}" src="${IMG}w92${p.logo_path}">`).join("")}</div>`).join("");
+    $("#wh").innerHTML=`<span class="lbl">📍 Где посмотреть · ${esc(region)}</span>`+(sect||'<div class="meta">Для вашего региона данных нет. Смените регион в настройках (⚙️).</div>')+(wp?.link?`<a class="btn" target="_blank" rel="noopener" href="${esc(wp.link)}">Все варианты ↗</a>`:"")+'<div class="meta" style="font-size:.7rem;margin-top:6px">Данные: JustWatch</div>';
+    /* режиссёр и актёры */
+    const dir=(d.credits?.crew||[]).filter(c=>c.job==="Director").slice(0,2),cast=(d.credits?.cast||[]).slice(0,8);
+    if(dir.length||cast.length)$("#cast").innerHTML='<span class="lbl">Режиссёр и актёры</span><div class="genres">'+[...dir.map(p=>[p,"🎬 "]),...cast.map(p=>[p,""])].map(([p,pre])=>`<button class="chip" data-p="${p.id}">${pre}${esc(p.name)}</button>`).join("")+"</div>";
+    /* трекер сериала */
+    if(tv&&meta.seasons.length){
+      seasons=meta.seasons;
+      const nextEp=()=>{
+        const w=Object.keys(lib[k]?.eps||{}).map(x=>x.split("-").map(Number)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+        if(!w.length)return[seasons[0].n,1];
+        const[s,e]=w[w.length-1],cur=seasons.find(x=>x.n===s);
+        if(cur&&e<cur.c)return[s,e+1];
+        const nx=seasons.find(x=>x.n>s);return nx?[nx.n,1]:null;
+      };
+      const setEps=(pairs,on)=>{
+        const eps={...(lib[k]?.eps||{})};pairs.forEach(([s2,e2])=>{if(on)eps[s2+"-"+e2]=1;else delete eps[s2+"-"+e2]});
+        const n=Object.keys(eps).length,st=lib[k]?.status,p={eps};
+        if(n&&meta.total&&n>=meta.total){p.status="watched";p.dateWatched=lib[k]?.dateWatched||today()}
+        else if(n&&(!st||st==="watch"||st==="watched"))p.status="watching";
+        upd(p);
+      };
+      const drawEps=async()=>{
+        if(!$("#eps")||!curS)return;
+        if(!sd[curS]){$("#eps").innerHTML='<div class="spin"></div>';try{sd[curS]=(await tmdb(`/tv/${i.id}/season/${curS}`)).episodes||[]}catch(e){if($("#eps"))$("#eps").innerHTML=`<div class="meta">${esc(errMsg(e))}</div>`;return}}
+        if(id!==modalId||!$("#eps"))return;
+        const eps=lib[k]?.eps||{};
+        $("#eps").innerHTML='<div class="acts"><button class="btn" id="sa">✓ Весь сезон</button><button class="btn" id="sc">Снять отметки</button></div>'+sd[curS].map(x=>{const on=eps[curS+"-"+x.episode_number];return`<div class="ep${on?" on":""}" data-e="${x.episode_number}"><b>${on?"✓":"○"}</b><div><div>${x.episode_number}. ${esc(x.name||"")}</div><div class="meta">${esc(x.air_date||"")}</div>${x.overview?`<div class="meta eo">${esc(x.overview)}</div>`:""}</div></div>`}).join("");
+      };
+      const nx0=nextEp();curS=nx0?nx0[0]:seasons[seasons.length-1].n;
+      tvPaint=()=>{
+        if(!$("#tvb"))return;
+        const n=epN(lib[k]||{}),tot=meta.total||seasons.reduce((a,x)=>a+x.c,0),pct=tot?Math.min(100,Math.round(n/tot*100)):0,nx=nextEp();
+        $("#tvb").innerHTML=`<span class="lbl">📺 Прогресс: ${n} из ${tot} серий · ${pct}%</span><div class="pbar"><i style="width:${pct}%"></i></div>${nx?`<button class="btn pri" id="cont">▶ Продолжить: S${nx[0]}E${nx[1]}</button>`:(n?'<div class="meta">Все серии просмотрены 🎉</div>':"")}<div class="chips" style="margin-top:10px">${seasons.map(x=>`<button class="chip${x.n===curS?" on":""}" data-n="${x.n}">Сезон ${x.n}</button>`).join("")}</div><div id="eps"></div>`;
+        drawEps();
+      };
+      $("#tvb").onclick=e=>{
+        const t=e.target,ch=t.closest("[data-n]"),ep=t.closest("[data-e]");
+        if(ch){curS=+ch.dataset.n;tvPaint();return}
+        if(t.id==="cont"){const nx=nextEp();if(nx){curS=nx[0];tvPaint();setTimeout(()=>$("#eps")?.scrollIntoView({behavior:"smooth",block:"center"}),80)}return}
+        if(t.id==="sa")return setEps(sd[curS].map(x=>[curS,x.episode_number]),true);
+        if(t.id==="sc")return setEps(sd[curS].map(x=>[curS,x.episode_number]),false);
+        if(ep){const n=+ep.dataset.e;setEps([[curS,n]],!lib[k]?.eps?.[curS+"-"+n])}
+      };
+      tvPaint();
+    }
     const recs=list(d.recommendations||{},i.media_type);
     if(recs.length)$("#rec").append(row("Что ещё посмотреть",recs));
   }catch(e){if(id===modalId){$("#ov").textContent=i.overview||errMsg(e)}}
+}
+
+/* ---------- Актёры и режиссёры ---------- */
+async function openPerson(pid,back){
+  const box=$("#box"),id=++modalId;
+  box.innerHTML='<div class="x" id="close">✕</div><div class="in" style="margin-top:0;padding-top:64px"><div class="spin"></div></div>';
+  $("#close").onclick=closeModal;box.scrollTop=0;
+  try{
+    const d=await tmdb("/person/"+pid,{append_to_response:"combined_credits"});
+    if(id!==modalId)return;
+    const seen=new Set(),cc=d.combined_credits||{};
+    const items=[...(cc.cast||[]),...(cc.crew||[]).filter(c=>c.job==="Director")].filter(x=>x.poster_path&&x.media_type!=="person").sort((a,b)=>b.popularity-a.popularity).map(x=>norm(x)).filter(x=>{const kk=keyOf(x);if(seen.has(kk))return false;seen.add(kk);return true}).slice(0,24);
+    let bio=d.biography;if(!bio){const e=await tmdb("/person/"+pid,{},"en-US").catch(()=>null);bio=e?.biography||"Биография отсутствует."}
+    if(id!==modalId)return;
+    box.innerHTML=`<div class="x" id="close">✕</div><div class="in" style="margin-top:0;padding-top:64px"><div class="pers">${d.profile_path?`<img src="${IMG}w185${d.profile_path}" alt="">`:""}<div><h3>${esc(d.name)}</h3><div class="meta">${esc(d.known_for_department||"")}${d.birthday?" · "+esc(d.birthday):""}${d.place_of_birth?"<br>"+esc(d.place_of_birth):""}</div></div></div><p class="bio">${esc(bio.slice(0,900))}${bio.length>900?"…":""}</p><div id="pf"></div>${back?'<button class="btn" id="bk" style="margin-top:14px">← Назад к фильму</button>':""}</div>`;
+    $("#close").onclick=closeModal;
+    if(items.length)$("#pf").append(row("Фильмография",items));
+    if(back)$("#bk").onclick=()=>openModal(back);
+  }catch(e){box.innerHTML=`<div class="x" id="close">✕</div><div class="in" style="margin-top:0;padding-top:64px"><div class="msg">${esc(errMsg(e))}</div></div>`;$("#close").onclick=closeModal}
 }
 function closeModal(){modalId++;$("#modal").classList.remove("show");document.body.classList.remove("lock");if(tab==="mine")mine();}
 $("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
@@ -305,8 +524,8 @@ $("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
 /* ---------- Навигация ---------- */
 function render(){
   token++;if(observer)observer.disconnect();
-  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
-  ({home,catalog,search,mine})[tab]();scrollTo(0,0);
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));$("#gear").classList.toggle("on",tab==="settings");
+  ({home,catalog,search,mine,settings})[tab]();scrollTo(0,0);
 }
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
 function askKey(){
@@ -322,7 +541,9 @@ $("#ksave").onclick=async()=>{
     store.set("tmdb_key",apiKey);$("#kdlg").classList.remove("show");render();
   }catch(e){apiKey=old;$("#kerr").textContent=e.message==="BAD_KEY"?"Ключ не подошёл. Проверьте, что скопировали его целиком.":"Не удалось связаться с TMDB. Проверьте интернет."}
 };
-$("#keyBtn").onclick=askKey;
+$("#gear").onclick=()=>{tab="settings";render()};
+document.documentElement.dataset.theme=theme;
+applyUI();
 render();
 </script>
 </body>
